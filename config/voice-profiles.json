@@ -1,0 +1,17 @@
+{
+  "default": "zephyr-american",
+  "profiles": {
+    "zephyr-american": {
+      "voiceName": "Zephyr",
+      "style": "Vocal smile",
+      "pace": "Natural",
+      "accent": "American"
+    },
+    "puck-british": {
+      "voiceName": "Puck",
+      "style": "Vocal smile",
+      "pace": "Natural",
+      "accent": "British"
+    }
+  }
+}

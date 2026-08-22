@@ -1,0 +1,9 @@
+# Secrets - never commit real API keys
+.env
+.env.*
+!.env.example
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
