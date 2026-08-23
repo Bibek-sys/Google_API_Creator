@@ -1,17 +1,24 @@
 param(
-    [string]$ScriptPath = "$PSScriptRoot\..\test-data\mock-script-5min.txt",
+    [Parameter(Mandatory = $true)]
+    [string]$ScriptPath,
     [ValidateSet("free","paid")]
-    [string]$Key = "free",
+    [string]$Key = "paid",
     [string]$Model = "gemini-2.5-flash-preview-tts",
     [string]$VoiceProfilesPath = "$PSScriptRoot\..\config\voice-profiles.json",
     [string]$ProfileName,
     [string]$VoiceName,
     [string]$StylePrefix,
     [int]$MaxWordsPerChunk = 0,
-    [string]$OutFile = "$PSScriptRoot\..\test-data\mock-script-5min.wav"
+    [string]$OutFile
 )
 
 cd "$PSScriptRoot\.."
+
+# Default output goes to production/output/<script-basename>.wav unless overridden.
+if (-not $OutFile) {
+    $baseName = [System.IO.Path]::GetFileNameWithoutExtension($ScriptPath)
+    $OutFile = "$PSScriptRoot\..\production\output\$baseName.wav"
+}
 $envVar = if ($Key -eq "free") { "GOOGLE_API_KEY_FREE" } else { "GOOGLE_API_KEY_PAID" }
 $apiKey = (Get-Content .env | Where-Object { $_ -match "^$envVar=" }) -replace "^$envVar=", ''
 
